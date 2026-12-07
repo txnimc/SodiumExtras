@@ -38,7 +38,9 @@ public final class OptionsPage {
 
     public static void register() {
         SodiumOptions.register(SodiumExtras.MOD_ID, options -> options
-            .setName(SodiumExtras.NAME)
+            .setName("Extras")   // in Sodium's menu "Sodium" would be said twice
+            .setNonTintedIcon(id("icon.png"))
+            .setColorTheme(0x97E060)   // the green of the mod's logo
             .addPage(options.createOptionPage(id("general"))
                 .setName(text("general.page"))
                 .addOptionGroup(options.createOptionGroup(id("screen"))
