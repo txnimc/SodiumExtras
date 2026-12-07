@@ -1,0 +1,5 @@
+[
+  {"regex": "\\bIdentifier\\b", "to": "ResourceLocation", "when": "<1.21.11"},
+  {"regex": "\\bGuiGraphicsExtractor\\b", "to": "GuiGraphics", "when": "<26.1"},
+  {"from": "renderer.mainCamera()", "to": "renderer.getMainCamera()", "when": "<26.3"}
+]

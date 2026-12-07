@@ -1,0 +1,129 @@
+# Every tweak end to end: settings are changed like the settings pages change them (java set <table.key> <value>),
+# then the mod's own counters say whether the tweak did something (src/.../selftest/ExtrasChecks) and screenshots show
+# it. Needs Sodium and Sodium Options API in the run for the options_page check: no --no-dev-mods.
+
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+cmd time set 6000
+cmd gamemode creative @a
+cmd tp @a 0.5 -60 0.5 -90 0
+wait 60
+
+java mod_loaded
+java config_file
+java options_page
+java fullscreen_is WINDOWED
+
+# FPS counter: advanced by default, top left (set here too: the run folder keeps its config between runs)
+java set general.fpsDisplay ADVANCED
+java set general.fpsDisplaySystem OFF
+java set general.fpsDisplayGravity LEFT
+java set general.fpsDisplayShadow false
+java reset_counts
+wait 20
+java counted hud
+java hud_has MIN
+java hud_has AVG
+shot 01_fps_advanced
+java set general.fpsDisplay SIMPLE
+java set general.fpsDisplaySystem ON
+java set general.fpsDisplayGravity RIGHT
+java set general.fpsDisplayShadow true
+wait 20
+java hud_has FPS
+java hud_has MEM
+java hud_has GPU
+shot 02_fps_simple_right_box
+java set general.fpsDisplay OFF
+java set general.fpsDisplaySystem OFF
+wait 5
+java reset_counts
+wait 20
+java not_counted hud
+java set general.fpsDisplay SIMPLE
+java set general.fpsDisplayGravity LEFT
+java set general.fpsDisplayShadow false
+
+# font shadows off: the counter's text loses its shadow
+java reset_counts
+wait 20
+java not_counted font_shadow
+java set performance.fontShadows false
+wait 20
+java counted font_shadow
+shot 03_no_font_shadow
+java set performance.fontShadows true
+
+# fog
+java reset_counts
+wait 20
+java not_counted fog
+shot 04_fog_on
+java set quality.fog false
+wait 20
+java counted fog
+shot 05_fog_off
+java set quality.fog true
+
+# cloud height: from 192 down to just above the player
+look -90 -30
+wait 10
+shot 06_clouds_192
+java set quality.cloudsHeight 0
+java reset_counts
+wait 30
+java counted cloud_height
+shot 07_clouds_low
+java set quality.cloudsHeight 192
+look -90 0
+
+# distance culling: an armor stand and a chest further than the distance (32 blocks here, so inside vanilla's own 64
+# block limit for block entities) are not drawn
+java set performance.distanceCulling.tileEntities.cullingMaxDistanceX 1024
+java set performance.distanceCulling.entities.cullingMaxDistanceX 1024
+cmd summon minecraft:armor_stand 42.5 -60 0.5
+cmd setblock 40 -60 2 minecraft:stone
+cmd setblock 40 -60 2 minecraft:chest
+cmd summon minecraft:armor_stand 10.5 -60 0.5
+cmd setblock 10 -60 2 minecraft:stone
+cmd setblock 10 -60 2 minecraft:chest
+wait 40
+java reset_counts
+wait 20
+java counted entity_culled
+java counted block_entity_culled
+shot 08_culled
+java set performance.distanceCulling.entities.enable false
+java set performance.distanceCulling.tileEntities.enable false
+java reset_counts
+wait 20
+java not_counted entity_culled
+java not_counted block_entity_culled
+shot 09_not_culled
+java set performance.distanceCulling.entities.enable true
+java set performance.distanceCulling.tileEntities.enable true
+java set performance.distanceCulling.tileEntities.cullingMaxDistanceX 4096
+java set performance.distanceCulling.entities.cullingMaxDistanceX 4096
+
+cmd kill @e[type=minecraft:armor_stand]
+
+# true darkness: midnight with and without, then with a torch
+cmd time set 18000
+cmd setblock 6 -60 -2 minecraft:stone
+cmd setblock 6 -60 -2 minecraft:torch
+wait 40
+java reset_counts
+wait 20
+java not_counted darkness
+shot 10_night_vanilla
+java set quality.darkness.mode PITCH_BLACK
+wait 20
+java counted darkness
+shot 11_night_true_darkness
+java set quality.darkness.mode OFF
+wait 20
+shot 12_night_vanilla_again
+
+java config_is quality.fog=true
+logged director_ran /\[playtest\] finished/

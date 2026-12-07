@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "toni.sodiumextras.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+  ],
+  "client": [
+    "client.BlockEntityCullingMixin",
+    "client.CloudHeightMixin",
+    "client.EntityCullingMixin",
+    "client.FogRendererMixin",
+    "client.FontMixin",
+    "client.FullscreenKeyMixin",
+    "client.GuiMixin",
+    "client.LanguageScreenMixin",
+    "client.LightmapMixin",
+    "client.MinecraftExtrasMixin",
+    "client.MinecraftMixin",
+    "client.WindowAccessor",
+    "client.WindowMixin"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

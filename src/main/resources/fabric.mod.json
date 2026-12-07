@@ -1,31 +1,26 @@
 {
-	"schemaVersion": 1,
-	"id": "${id}",
-	"name": "${display_name}",
-	"version": "${modversion}",
-	"description": "${description}",
-	"authors": [
-		"${author}"
-	],
-	"contact": {
-		"sources": "https://github.com/${github}/${name}",
-		"issues": "https://github.com/${github}/${name}/issues"
-	},
-	"license": "${license}",
-	"icon": "assets/${namespace}/textures/mod_logo.png",
-	"environment": "client",
-	"entrypoints": {
-		"client": [
-			"${group}.${namespace}.${name}"
-		]
-	},
-	"mixins": [
-		"mixins.${id}.json"
-	],
-	"depends": {
-		"fabricloader": ">=0.15.0",
-		"minecraft": "${mc}",
-		"fabric-api": "*"
-	},
-	"accessWidener": "${id}.accesswidener"
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["${author}"],
+  "contact": { "homepage": "${homepage}" },
+  "license": "${license}",
+  "icon": "assets/sodium_extras/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["toni.sodiumextras.platform.fabric.FabricEntry"],
+    "client": ["toni.sodiumextras.platform.fabric.FabricClientEntry"]
+  },
+  "mixins": ["sodium_extras.mixins.json"],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "minecraft": "${mc_range}",
+    "java": ">=${java}"
+  },
+  "recommends": {
+    "sodium": "*",
+    "sodium_options_api": "*"
+  }
 }

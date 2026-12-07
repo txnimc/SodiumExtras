@@ -1,0 +1,41 @@
+package toni.sodiumextras.mixin.client;
+
+import com.mojang.blaze3d.platform.Window;
+import org.spongepowered.asm.mixin.Mixin;
+//? if <26.3 {
+/*import org.lwjgl.glfw.GLFW;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Redirect;
+import toni.sodiumextras.ExtrasConfig;
+import toni.sodiumextras.feature.Fullscreen;
+import toni.sodiumextras.feature.Stats;
+*///?}
+
+/**
+ * Borderless fullscreen before 26.3 (26.3 has its own): when Minecraft puts the window on a monitor and the mode is
+ * "borderless", the window gets the monitor's position and size instead and stays a normal window.
+ */
+@Mixin(Window.class)
+public abstract class WindowMixin {
+    //? if <26.3 {
+    /*@Redirect(method = "setMode", at = @At(value = "INVOKE", remap = false, target = "Lorg/lwjgl/glfw/GLFW;glfwSetWindowMonitor(JJIIIII)V"))
+    private void sodium_extras$setWindowMonitor(long window, long monitor, int x, int y, int width, int height, int refreshRate) {
+        if (monitor != 0L && ExtrasConfig.fullScreen.get() == ExtrasConfig.FullScreenMode.BORDERLESS) {
+            GLFW.glfwSetWindowSizeLimits(window, 0, 0, width, height);
+            GLFW.glfwSetWindowMonitor(window, 0L, x, y, width, height, refreshRate);
+            Fullscreen.borderlessActive = true;
+            Stats.count("borderless");
+        } else {
+            Fullscreen.borderlessActive = false;
+            GLFW.glfwSetWindowMonitor(window, monitor, x, y, width, height, refreshRate);
+        }
+    }
+
+    // Minecraft asks "was the window fullscreen?" to decide whether to remember the windowed position: a borderless
+    // window counts as fullscreen.
+    @Redirect(method = "setMode", at = @At(value = "INVOKE", remap = false, target = "Lorg/lwjgl/glfw/GLFW;glfwGetWindowMonitor(J)J"))
+    private long sodium_extras$getWindowMonitor(long window) {
+        return Fullscreen.borderlessActive ? 1L : GLFW.glfwGetWindowMonitor(window);
+    }
+    *///?}
+}
