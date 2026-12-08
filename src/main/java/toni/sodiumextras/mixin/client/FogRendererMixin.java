@@ -33,7 +33,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class FogRendererMixin {
     @org.spongepowered.asm.mixin.Unique
     private static boolean sodium_extras$airFog(Camera camera) {
-        if (camera.getFluidInCamera() != FogType.NONE) return false;
+        //? if >=26.4 {
+        if (camera.getFogType() != FogType.NONE) return false;
+        //?} else {
+        /*if (camera.getFluidInCamera() != FogType.NONE) return false;
+        *///?}
         //? if >=26.1 {
         var entity = camera.entity();
         //?} else {
@@ -42,11 +46,23 @@ public abstract class FogRendererMixin {
         return !(entity instanceof LivingEntity living) || (!living.hasEffect(MobEffects.BLINDNESS) && !living.hasEffect(MobEffects.DARKNESS));
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
     @Inject(method = "setupFog", at = @At("RETURN"))
     private void sodium_extras$fog(Camera camera, int renderDistance, net.minecraft.client.DeltaTracker delta, float partialTick,
+            net.minecraft.client.multiplayer.ClientLevel level, boolean bossFog, CallbackInfoReturnable<FogData> cir) {
+        sodium_extras$fog(camera, level, cir.getReturnValue());
+    }
+    //?} elif >=26.1 {
+    /*@Inject(method = "setupFog", at = @At("RETURN"))
+    private void sodium_extras$fog(Camera camera, int renderDistance, net.minecraft.client.DeltaTracker delta, float partialTick,
             net.minecraft.client.multiplayer.ClientLevel level, CallbackInfoReturnable<FogData> cir) {
-        FogData fog = cir.getReturnValue();
+        sodium_extras$fog(camera, level, cir.getReturnValue());
+    }
+    *///?}
+
+    //? if >=26.1 {
+    @org.spongepowered.asm.mixin.Unique
+    private static void sodium_extras$fog(Camera camera, net.minecraft.client.multiplayer.ClientLevel level, FogData fog) {
         if (fog == null) return;
         if (!ExtrasConfig.fog.get() && sodium_extras$airFog(camera)) {
             fog.environmentalStart = 1_000_000f;

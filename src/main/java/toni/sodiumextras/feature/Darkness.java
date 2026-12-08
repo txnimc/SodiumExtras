@@ -212,9 +212,9 @@ public final class Darkness {
                 blue = blue * (1.0F - gamma) + invBlue * gamma;
 
                 min = Math.max(0.03f * f, value);
-                red = Mth.clamp(red * (0.99F - min) + min, 0, 1);
-                green = Mth.clamp(green * (0.99F - min) + min, 0, 1);
-                blue = Mth.clamp(blue * (0.99F - min) + min, 0, 1);
+                red = Math.clamp(red * (0.99F - min) + min, 0, 1);
+                green = Math.clamp(green * (0.99F - min) + min, 0, 1);
+                blue = Math.clamp(blue * (0.99F - min) + min, 0, 1);
 
                 LUMINANCE[blockIndex][skyIndex] = luminance(red, green, blue);
             }

@@ -1,5 +1,6 @@
 [
   {"regex": "\\bIdentifier\\b", "to": "ResourceLocation", "when": "<1.21.11"},
   {"regex": "\\bGuiGraphicsExtractor\\b", "to": "GuiGraphics", "when": "<26.1"},
-  {"from": "renderer.mainCamera()", "to": "renderer.getMainCamera()", "when": "<26.3"}
+  {"from": "renderer.mainCamera()", "to": "renderer.getMainCamera()", "when": "<26.3"},
+  {"from": "Math.clamp(", "to": "Mth.clamp(", "when": "<26.4"}
 ]
