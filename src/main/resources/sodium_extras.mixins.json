@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "toni.sodiumextras.mixin",
   "compatibilityLevel": "JAVA_17",
+  "plugin": "toni.sodiumextras.mixin.ExtrasMixinPlugin",
   "mixins": [],
   "client": [],
   "server": [],
