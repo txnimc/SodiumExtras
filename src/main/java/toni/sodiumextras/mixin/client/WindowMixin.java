@@ -21,11 +21,18 @@ public abstract class WindowMixin {
     /*@Redirect(method = "setMode", at = @At(value = "INVOKE", remap = false, target = "Lorg/lwjgl/glfw/GLFW;glfwSetWindowMonitor(JJIIIII)V"))
     private void sodium_extras$setWindowMonitor(long window, long monitor, int x, int y, int width, int height, int refreshRate) {
         if (monitor != 0L && ExtrasConfig.fullScreen.get() == ExtrasConfig.FullScreenMode.BORDERLESS) {
+            // no title bar or frame: with them the window manager pushes the window up and over the next monitor
+            GLFW.glfwSetWindowAttrib(window, GLFW.GLFW_DECORATED, GLFW.GLFW_FALSE);
             GLFW.glfwSetWindowSizeLimits(window, 0, 0, width, height);
-            GLFW.glfwSetWindowMonitor(window, 0L, x, y, width, height, refreshRate);
+            GLFW.glfwSetWindowMonitor(window, 0L, x, y, width, height, GLFW.GLFW_DONT_CARE);
+            GLFW.glfwSetWindowPos(window, x, y);
             Fullscreen.borderlessActive = true;
             Stats.count("borderless");
         } else {
+            if (Fullscreen.borderlessActive) {
+                GLFW.glfwSetWindowAttrib(window, GLFW.GLFW_DECORATED, GLFW.GLFW_TRUE);
+                GLFW.glfwSetWindowSizeLimits(window, GLFW.GLFW_DONT_CARE, GLFW.GLFW_DONT_CARE, GLFW.GLFW_DONT_CARE, GLFW.GLFW_DONT_CARE);
+            }
             Fullscreen.borderlessActive = false;
             GLFW.glfwSetWindowMonitor(window, monitor, x, y, width, height, refreshRate);
         }

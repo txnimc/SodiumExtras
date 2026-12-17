@@ -103,6 +103,14 @@ java not_counted block_entity_culled
 shot 09_not_culled
 java set performance.distanceCulling.entities.enable true
 java set performance.distanceCulling.tileEntities.enable true
+# a far beacon is never culled: its beam marks places
+cmd setblock 40 -60 2 minecraft:beacon
+cmd setblock 10 -60 2 minecraft:air
+wait 20
+java reset_counts
+wait 20
+java counted beam_kept
+cmd setblock 40 -60 2 minecraft:air
 java set performance.distanceCulling.tileEntities.cullingMaxDistanceX 4096
 java set performance.distanceCulling.entities.cullingMaxDistanceX 4096
 

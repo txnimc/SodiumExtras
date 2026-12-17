@@ -38,7 +38,8 @@ public final class Fullscreen {
     public static void set(FullScreenMode mode) {
         Minecraft mc = Minecraft.getInstance();
         Options options = mc.options;
-        ExtrasConfig.fullScreen.set(mode);
+        // windowed is not a fullscreen style: keep the one chosen, so the next F11 goes back to it
+        if (mode != FullScreenMode.WINDOWED) ExtrasConfig.fullScreen.set(mode);
         ExtrasConfig.save();
         //? if >=26.3 {
         options.exclusiveFullscreen().set(mode == FullScreenMode.FULLSCREEN);
@@ -46,13 +47,14 @@ public final class Fullscreen {
         options.save();
         //?} else {
         /*Window window = mc.getWindow();
+        boolean wasFullscreen = window.isFullscreen();
         options.fullscreen().set(mode != FullScreenMode.WINDOWED);
-        if (window.isFullscreen() != options.fullscreen().get()) {
+        if (wasFullscreen != options.fullscreen().get()) {
             window.toggleFullScreen();
             options.fullscreen().set(window.isFullscreen());
-        }
-        if (options.fullscreen().get()) {
-            // already fullscreen: apply again, so borderless and exclusive can change into each other
+        } else if (wasFullscreen) {
+            // already fullscreen: apply again, so borderless and exclusive can change into each other (only then:
+            // a second mode switch right after the first one made F11 need two presses on Linux)
             ((WindowAccessor) (Object) window).sodium_extras$setDirty(true);
             window.changeFullscreenVideoMode();
         }
@@ -71,7 +73,9 @@ public final class Fullscreen {
                 //? if >=26.3 {
                 return false;
                 //?} else {
-                /*set(FullScreenMode.nextFullscreen(now));
+                /*// as in vanilla, in the fullscreen style chosen in the settings
+                FullScreenMode style = ExtrasConfig.fullScreen.get() == FullScreenMode.BORDERLESS ? FullScreenMode.BORDERLESS : FullScreenMode.FULLSCREEN;
+                set(now == FullScreenMode.WINDOWED ? style : FullScreenMode.WINDOWED);
                 *///?}
             }
         }

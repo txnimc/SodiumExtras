@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1
+
+- Borderless fullscreen has no title bar and stays on its monitor
+- F11 keeps your fullscreen style and switches in one press
+- Beacon and end gateway beams are no longer hidden by block entity culling
+
 ## 2.0.0
 
 - Modernize on new template

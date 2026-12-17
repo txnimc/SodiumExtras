@@ -67,6 +67,12 @@ public final class Culling {
         var pos = blockEntity.getBlockPos();
         if (within(pos.getX() - camera.x, camera.y - pos.getY(), pos.getZ() - camera.z,
             ExtrasConfig.tileEntityCullingDistanceY.get(), ExtrasConfig.tileEntityCullingDistanceX.get())) return false;
+        // beacon and end gateway beams are meant to be seen from far away
+        if (blockEntity instanceof net.minecraft.world.level.block.entity.BeaconBlockEntity
+            || blockEntity instanceof net.minecraft.world.level.block.entity.TheEndGatewayBlockEntity) {
+            Stats.count("beam_kept");
+            return false;
+        }
         if (whitelisted(blockEntity.getType(), false)) return false;
         Stats.count("block_entity_culled");
         return true;
