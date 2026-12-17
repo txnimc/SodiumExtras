@@ -34,6 +34,13 @@
         "mode": "client",
         "script": "client/extras.txt"
       }
+    ],
+    "f11": [
+      {
+        "targets": "all",
+        "mode": "client",
+        "script": "client/f11.txt"
+      }
     ]
   }
 }

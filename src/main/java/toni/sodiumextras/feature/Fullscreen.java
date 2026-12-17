@@ -48,16 +48,18 @@ public final class Fullscreen {
         //?} else {
         /*Window window = mc.getWindow();
         boolean wasFullscreen = window.isFullscreen();
-        options.fullscreen().set(mode != FullScreenMode.WINDOWED);
-        if (wasFullscreen != options.fullscreen().get()) {
+        boolean want = mode != FullScreenMode.WINDOWED;
+        // the vanilla option toggles the window itself when it changes: only toggle here if it didn't
+        options.fullscreen().set(want);
+        if (window.isFullscreen() != want) {
             window.toggleFullScreen();
-            options.fullscreen().set(window.isFullscreen());
-        } else if (wasFullscreen) {
+        } else if (wasFullscreen && want) {
             // already fullscreen: apply again, so borderless and exclusive can change into each other (only then:
             // a second mode switch right after the first one made F11 need two presses on Linux)
             ((WindowAccessor) (Object) window).sodium_extras$setDirty(true);
             window.changeFullscreenVideoMode();
         }
+        options.fullscreen().set(window.isFullscreen());
         options.save();
         *///?}
         Stats.count("fullscreen_set");

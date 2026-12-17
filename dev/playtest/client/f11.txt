@@ -1,0 +1,39 @@
+# F11 through the game's own key handling, in each "Borderless Fullscreen on F11" mode: the window must really change.
+cmd gamemode creative @a
+wait 40
+java set others.borderlessAttachModeOnF11 OFF
+
+# off: F11 as in vanilla, between windowed and the fullscreen style picked in the settings
+java fullscreen_mode BORDERLESS
+wait 40
+java window_is BORDERLESS
+shot 01_borderless
+java press_f11
+wait 40
+java window_is WINDOWED
+java press_f11
+wait 40
+java window_is BORDERLESS
+java press_f11
+wait 40
+java window_is WINDOWED
+
+java set others.borderlessAttachModeOnF11 REPLACE
+java press_f11
+wait 40
+java window_is BORDERLESS
+java press_f11
+wait 40
+java window_is WINDOWED
+
+java set others.borderlessAttachModeOnF11 ATTACH
+java press_f11
+wait 40
+java window_is BORDERLESS
+java press_f11
+wait 40
+java window_is FULLSCREEN
+java press_f11
+wait 40
+java window_is WINDOWED
+java set others.borderlessAttachModeOnF11 OFF

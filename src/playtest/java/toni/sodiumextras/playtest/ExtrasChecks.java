@@ -44,6 +44,43 @@ public final class ExtrasChecks {
         ol1v3.comparator.api.Checks.registerWithArgument("fullscreen_is", arg -> ol1v3.comparator.api.Checks.result(Fullscreen.current().name().equalsIgnoreCase(arg.trim()),
             "mode " + Fullscreen.current() + ", vanilla fullscreen " + Minecraft.getInstance().options.fullscreen().get()));
 
+        // java press_f11  -> F11 through the game's own key handling, as a real key press
+        ol1v3.comparator.api.Checks.register("press_f11", () -> {
+            Minecraft mc = Minecraft.getInstance();
+            try {
+                //? if >=26.3 {
+                mc.handleGlobalKeyPress(mc.options.keyFullscreen.getDefaultKey(), false);
+                //?} else if >=26.1 {
+                /*var m = net.minecraft.client.KeyboardHandler.class.getDeclaredMethod("keyPress", long.class, int.class, net.minecraft.client.input.KeyEvent.class);
+                m.setAccessible(true);
+                m.invoke(mc.keyboardHandler, mc.getWindow().handle(), 1, new net.minecraft.client.input.KeyEvent(300, 0, 0));
+                *///?} else {
+                /*mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 300, 0, 1, 0);
+                *///?}
+            } catch (Exception e) {
+                return ol1v3.comparator.api.Checks.result(false, e.toString());
+            }
+            return ol1v3.comparator.api.Checks.result(true, "F11 pressed");
+        });
+
+        // java fullscreen_mode BORDERLESS  -> pick a mode like the settings page does
+        ol1v3.comparator.api.Checks.registerWithArgument("fullscreen_mode", arg -> {
+            Fullscreen.set(ExtrasConfig.FullScreenMode.valueOf(arg.trim().toUpperCase(java.util.Locale.ROOT)));
+            return ol1v3.comparator.api.Checks.result(true, "mode " + Fullscreen.current());
+        });
+
+        // java window_is BORDERLESS  -> what the window really is now (not the setting)
+        ol1v3.comparator.api.Checks.registerWithArgument("window_is", arg -> {
+            Minecraft mc = Minecraft.getInstance();
+            //? if >=26.3 {
+            boolean full = mc.options.fullscreen().get();
+            String now = !full ? "WINDOWED" : mc.getWindow().isExclusiveFullscreen() ? "FULLSCREEN" : "BORDERLESS";
+            //?} else {
+            /*String now = Fullscreen.borderlessActive ? "BORDERLESS" : mc.getWindow().isFullscreen() ? "FULLSCREEN" : "WINDOWED";
+            *///?}
+            return ol1v3.comparator.api.Checks.result(now.equalsIgnoreCase(arg.trim()), "window " + now + ", setting " + Fullscreen.current());
+        });
+
         // java config_file  -> the settings file was written with the tables of the 1.x releases
         ol1v3.comparator.api.Checks.register("config_file", () -> {
             try {
