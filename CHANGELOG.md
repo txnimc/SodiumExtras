@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2
+
+- Fixed a startup crash with MetalUpscaler and other mods that change fullscreen
+
 ## 2.0.1
 
 - Updated to 26.4.1
