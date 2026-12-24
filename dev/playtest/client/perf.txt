@@ -1,0 +1,246 @@
+# What the FPS counter costs, and what the hooks of the other tweaks cost with 200 entities in view.
+
+until chunks
+hud off
+cmd time set 6000
+cmd weather clear
+[>=1.21.11] cmd gamerule advance_time false
+[<1.21.11] cmd gamerule doDaylightCycle false
+[>=1.21.11] cmd gamerule spawn_mobs false
+[<1.21.11] cmd gamerule doMobSpawning false
+cmd gamemode creative @a
+cmd summon minecraft:marker 0 -60 0
+cmd kill @e[type=!minecraft:player]
+cmd summon minecraft:pig 6.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -10.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 -1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 0.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 1.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 2.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 3.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 4.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 5.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 6.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 7.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 8.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 6.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 7.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 8.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 9.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 10.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 11.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 12.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 13.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 14.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd summon minecraft:pig 15.5 -60 9.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}
+cmd tp @a -4.5 -58 0.5 -90 5
+until still
+until chunks
+hud on
+java set general.fpsDisplay OFF
+java set general.fpsDisplaySystem OFF
+java set performance.distanceCulling.entities.enable false
+wait 60
+until calm
+perf start warmup
+wait 200
+perf stop
+until calm
+perf start off
+wait 200
+perf stop
+
+java set general.fpsDisplay ADVANCED
+java set general.fpsDisplaySystem ON
+java set performance.distanceCulling.entities.enable true
+java reset_counts
+wait 40
+java counted hud
+until calm
+perf start on
+wait 200
+perf stop
+java set general.fpsDisplaySystem OFF
+cmd summon minecraft:marker 0 -60 0
+cmd kill @e[type=!minecraft:player]
+
+# limits, well clear of what a Ryzen 7 5800X with a Radeon 7800 XT needs
+compare on off frame_avg <= 40%
