@@ -11,12 +11,7 @@
 val t = extra["target"] as ModTarget
 
 repositories {
-    // Sodium Options API 2.0.0 is not published yet: its jars come from the sibling project's dist/ folder
-    // (coordinates local:sodium_options_api:<version>+<target>). Replace with the Modrinth coordinates once it is released.
+    // Sodium Options API for these versions is not published yet: its jars come from the sibling project's dist/ folder
+    // (coordinates local:sodium_options_api:<version>+<target>).
     flatDir { dirs(rootProject.file("../sodium-options-api/dist")) }
-}
-
-if (t.loader == "fabric" && t.matches("<1.21")) {
-    // Sodium 0.5 refuses to start on any LWJGL but 3.3.1; Loom's dev runs use a 3.3.2 snapshot. Dev runs only.
-    tasks.withType<JavaExec>().configureEach { systemProperty("sodium.checks.issue2561", "false") }
 }

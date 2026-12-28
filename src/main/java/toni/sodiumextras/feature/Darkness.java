@@ -69,6 +69,22 @@ public final class Darkness {
         return Mth.lerp(oldWeight * oldWeight * oldWeight, moonInterpolated, 1f);
     }
 
+    private static float brightness(DimensionType dimension, int light) {
+        //? if >=1.19 {
+        return LightTexture.getBrightness(dimension, light);
+        //?} else {
+        /*return dimension.brightness(light);
+        *///?}
+    }
+
+    private static float gamma(Minecraft mc) {
+        //? if >=1.19 {
+        return mc.options.gamma().get().floatValue();
+        //?} else {
+        /*return (float) mc.options.gamma;
+        *///?}
+    }
+
     private static float luminance(float r, float g, float b) {
         return r * 0.2126f + g * 0.7152f + b * 0.0722f;
     }
@@ -112,7 +128,7 @@ public final class Darkness {
             float min = Math.max(skyFactor * 0.05f, value);
             final float rawAmbient = ambient * skyFactor;
             final float minAmbient = rawAmbient * (1 - min) + min;
-            final float skyBase = LightTexture.getBrightness(dim, skyIndex) * minAmbient;
+            final float skyBase = brightness(dim, skyIndex) * minAmbient;
 
             min = Math.max(0.35f * skyFactor, value);
             float v = skyBase * (rawAmbient * (1 - min) + min);
@@ -130,7 +146,7 @@ public final class Darkness {
                 float blockFactor = 1f - blockIndex / 15f;
                 blockFactor = 1 - blockFactor * blockFactor * blockFactor * blockFactor;
 
-                final float blockBase = blockFactor * LightTexture.getBrightness(dim, blockIndex) * (flicker * 0.1F + 1.5F);
+                final float blockBase = blockFactor * brightness(dim, blockIndex) * (flicker * 0.1F + 1.5F);
                 min = 0.4f * blockFactor;
                 final float blockGreen = blockBase * ((blockBase * (1 - min) + min) * (1 - min) + min);
                 final float blockBlue = blockBase * (blockBase * blockBase * (1 - min) + min);
@@ -155,7 +171,7 @@ public final class Darkness {
                 green = Math.min(green, 1.0F);
                 blue = Math.min(blue, 1.0F);
 
-                final float gamma = mc.options.gamma().get().floatValue() * f;
+                final float gamma = gamma(mc) * f;
                 float invRed = 1.0F - red;
                 float invGreen = 1.0F - green;
                 float invBlue = 1.0F - blue;

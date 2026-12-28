@@ -1,7 +1,6 @@
 package toni.sodiumextras.mixin.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.profiling.metrics.profiling.MetricsRecorder;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,11 +16,13 @@ public abstract class MinecraftExtrasMixin {
         Fullscreen.onFirstTick();
     }
 
+    //? if >=1.19 {
     // Minecraft measures GPU use only while F3 is open or a profile is recorded: also while the FPS counter shows it.
     // Optional (require = 0): without it the counter shows "--".
     @Redirect(method = "runTick", require = 0, at = @At(value = "INVOKE", ordinal = 0,
         target = "Lnet/minecraft/util/profiling/metrics/profiling/MetricsRecorder;isRecording()Z"))
-    private boolean sodium_extras$measureGpu(MetricsRecorder recorder) {
+    private boolean sodium_extras$measureGpu(net.minecraft.util.profiling.metrics.profiling.MetricsRecorder recorder) {
         return recorder.isRecording() || (((Minecraft) (Object) this).level != null && ExtrasConfig.fpsDisplaySystemMode.get().gpu());
     }
+    //?}
 }

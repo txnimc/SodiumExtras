@@ -11,18 +11,18 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Font shadows off: text is drawn without its shadow copy. */
 @Mixin(Font.class)
 public abstract class FontMixin {
-    @Inject(method = "renderText(Ljava/lang/String;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)F", at = @At("HEAD"), cancellable = true)
-    private void sodium_extras$noShadow(String text, float x, float y, int color, boolean dropShadow, org.joml.Matrix4f matrix, net.minecraft.client.renderer.MultiBufferSource buffer,
-            Font.DisplayMode mode, int background, int light, CallbackInfoReturnable<Float> cir) {
+    @Inject(method = "renderText(Ljava/lang/String;FFIZLcom/mojang/math/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;ZII)F", at = @At("HEAD"), cancellable = true)
+    private void sodium_extras$noShadow(String text, float x, float y, int color, boolean dropShadow, com.mojang.math.Matrix4f matrix, net.minecraft.client.renderer.MultiBufferSource buffer,
+            boolean seeThrough, int background, int light, CallbackInfoReturnable<Float> cir) {
         if (dropShadow && !ExtrasConfig.fontShadows.get()) {
             Stats.count("font_shadow");
             cir.setReturnValue(0f);
         }
     }
 
-    @Inject(method = "renderText(Lnet/minecraft/util/FormattedCharSequence;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)F", at = @At("HEAD"), cancellable = true)
-    private void sodium_extras$noShadowSequence(net.minecraft.util.FormattedCharSequence text, float x, float y, int color, boolean dropShadow, org.joml.Matrix4f matrix,
-            net.minecraft.client.renderer.MultiBufferSource buffer, Font.DisplayMode mode, int background, int light, CallbackInfoReturnable<Float> cir) {
+    @Inject(method = "renderText(Lnet/minecraft/util/FormattedCharSequence;FFIZLcom/mojang/math/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;ZII)F", at = @At("HEAD"), cancellable = true)
+    private void sodium_extras$noShadowSequence(net.minecraft.util.FormattedCharSequence text, float x, float y, int color, boolean dropShadow, com.mojang.math.Matrix4f matrix,
+            net.minecraft.client.renderer.MultiBufferSource buffer, boolean seeThrough, int background, int light, CallbackInfoReturnable<Float> cir) {
         if (dropShadow && !ExtrasConfig.fontShadows.get()) {
             Stats.count("font_shadow");
             cir.setReturnValue(0f);

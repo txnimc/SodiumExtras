@@ -9,6 +9,7 @@ cmd time set 6000
 cmd gamemode creative @a
 cmd tp @a 0.5 -60 0.5 -90 0
 wait 60
+until chunks
 
 java mod_loaded
 java config_file
@@ -33,7 +34,8 @@ java set general.fpsDisplayShadow true
 wait 20
 java hud_has FPS
 java hud_has MEM
-java hud_has GPU
+# before 1.19 the game does not measure GPU use
+[>=1.19] java hud_has GPU
 shot 02_fps_simple_right_box
 java set general.fpsDisplay OFF
 java set general.fpsDisplaySystem OFF
@@ -66,16 +68,21 @@ java counted fog
 shot 05_fog_off
 java set quality.fog true
 
-# cloud height: from 192 down to just above the player
+# cloud height: from where the game has them (192, 128 before 1.17) down to just above the player
 look -90 -30
 wait 10
-shot 06_clouds_192
-java set quality.cloudsHeight 0
+shot 06_clouds_vanilla
+[>=1.17] java set quality.cloudsHeight 0
+[<1.17] java set quality.cloudsHeight 40
 java reset_counts
 wait 30
 java counted cloud_height
 shot 07_clouds_low
-java set quality.cloudsHeight 192
+[>=1.17] java set quality.cloudsHeight 192
+[<1.17] java set quality.cloudsHeight 128
+java reset_counts
+wait 20
+java not_counted cloud_height
 look -90 0
 
 # distance culling: an armor stand and a chest further than the distance (32 blocks here, so inside vanilla's own 64
@@ -89,6 +96,7 @@ cmd summon minecraft:armor_stand 10.5 -60 0.5
 cmd setblock 10 -60 2 minecraft:stone
 cmd setblock 10 -60 2 minecraft:chest
 wait 40
+until chunks
 java reset_counts
 wait 20
 java counted entity_culled
@@ -132,6 +140,16 @@ shot 11_night_true_darkness
 java set quality.darkness.mode OFF
 wait 20
 shot 12_night_vanilla_again
+
+# fast language reload: the language screen's Done button loads only the language again
+java reset_counts
+java pick_language de_de
+wait 10
+java counted fast_language
+java done_says Fertig
+java pick_language en_us
+wait 10
+java done_says Done
 
 java config_is quality.fog=true
 logged director_ran /\[playtest\] finished/

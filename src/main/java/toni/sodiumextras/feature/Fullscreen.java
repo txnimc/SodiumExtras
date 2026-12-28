@@ -22,9 +22,26 @@ public final class Fullscreen {
     private Fullscreen() {
     }
 
+    /** The vanilla fullscreen option. */
+    public static boolean option(Options options) {
+        //? if >=1.19 {
+        return options.fullscreen().get();
+        //?} else {
+        /*return options.fullscreen;
+        *///?}
+    }
+
+    private static void setOption(Options options, boolean value) {
+        //? if >=1.19 {
+        options.fullscreen().set(value);
+        //?} else {
+        /*options.fullscreen = value;
+        *///?}
+    }
+
     public static FullScreenMode current() {
         Minecraft mc = Minecraft.getInstance();
-        if (!mc.options.fullscreen().get()) return FullScreenMode.WINDOWED;
+        if (!option(mc.options)) return FullScreenMode.WINDOWED;
         return ExtrasConfig.fullScreen.get() == FullScreenMode.BORDERLESS ? FullScreenMode.BORDERLESS : FullScreenMode.FULLSCREEN;
     }
 
@@ -38,7 +55,7 @@ public final class Fullscreen {
         boolean wasFullscreen = window.isFullscreen();
         boolean want = mode != FullScreenMode.WINDOWED;
         // the vanilla option toggles the window itself when it changes: only toggle here if it didn't
-        options.fullscreen().set(want);
+        setOption(options, want);
         if (window.isFullscreen() != want) {
             window.toggleFullScreen();
         } else if (wasFullscreen && want) {
@@ -47,7 +64,7 @@ public final class Fullscreen {
             ((WindowAccessor) (Object) window).sodium_extras$setDirty(true);
             window.changeFullscreenVideoMode();
         }
-        options.fullscreen().set(window.isFullscreen());
+        setOption(options, window.isFullscreen());
         options.save();
         Stats.count("fullscreen_set");
     }

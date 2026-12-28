@@ -43,7 +43,13 @@ public final class ExtrasConfig {
     // quality
     public static final BoolValue fog = new BoolValue("quality", "fog", true,
         "Toggle fog feature", "Fog was a vanilla feature, toggling off may increases performance");
-    public static final IntValue cloudsHeight = new IntValue("quality", "cloudsHeight", 192, 0, 512,
+    /** The game's own cloud height: 128 before 1.17. */
+    //? if >=1.17 {
+    public static final int VANILLA_CLOUDS = 192;
+    //?} else {
+    /*public static final int VANILLA_CLOUDS = 128;
+    *///?}
+    public static final IntValue cloudsHeight = new IntValue("quality", "cloudsHeight", VANILLA_CLOUDS, 0, 512,
         "Raise clouds", "Modify clouds height perfect for a adaptative world experience");
 
     // quality: true darkness

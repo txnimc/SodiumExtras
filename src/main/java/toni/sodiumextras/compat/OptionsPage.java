@@ -36,6 +36,19 @@ public final class OptionsPage {
     private static final IntFunction<Component> BLOCKS = value -> Component.translatable("sodium.extras.options.blocks", value);
     private static final IntFunction<Component> PERCENT = value -> Component.literal(value + "%");
 
+    // Before 1.19 the game does not measure what the GPU does
+    //? if >=1.19 {
+    private static final java.util.Set<ExtrasConfig.FPSDisplaySystemMode> SYSTEM_MODES = java.util.EnumSet.allOf(ExtrasConfig.FPSDisplaySystemMode.class);
+    //?} else {
+    /*private static final java.util.Set<ExtrasConfig.FPSDisplaySystemMode> SYSTEM_MODES = java.util.EnumSet.of(ExtrasConfig.FPSDisplaySystemMode.OFF, ExtrasConfig.FPSDisplaySystemMode.RAM);
+    *///?}
+
+    private static ExtrasConfig.FPSDisplaySystemMode systemMode() {
+        var mode = ExtrasConfig.fpsDisplaySystemMode.get();
+        if (SYSTEM_MODES.contains(mode)) return mode;
+        return mode.ram() ? ExtrasConfig.FPSDisplaySystemMode.RAM : ExtrasConfig.FPSDisplaySystemMode.OFF;
+    }
+
     public static void register() {
         SodiumOptions.register(SodiumExtras.MOD_ID, options -> options
             .setName("Extras")   // in Sodium's menu "Sodium" would be said twice
@@ -65,7 +78,7 @@ public final class OptionsPage {
                             case ON -> text("common.on");
                             case GPU -> text("displayfps.system.gpu");
                             case RAM -> text("displayfps.system.ram");
-                        }))
+                        }).setAllowedValues(SYSTEM_MODES).setBinding(ExtrasConfig.fpsDisplaySystemMode::set, OptionsPage::systemMode))
                     .addOption(enumOption(options, "fps_gravity", "displayfps.gravity", ExtrasConfig.FPSDisplayGravity.class, ExtrasConfig.fpsDisplayGravity,
                         gravity -> text("displayfps.gravity." + gravity.name().toLowerCase(Locale.ROOT))))
                     .addOption(intOption(options, "fps_margin", "displayfps.margin", ExtrasConfig.fpsDisplayMargin, 0, 48, 1, value -> Component.literal(value + "px")))

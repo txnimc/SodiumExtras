@@ -42,7 +42,7 @@ public final class ExtrasChecks {
 
         // java fullscreen_is WINDOWED
         ol1v3.comparator.api.Checks.registerWithArgument("fullscreen_is", arg -> ol1v3.comparator.api.Checks.result(Fullscreen.current().name().equalsIgnoreCase(arg.trim()),
-            "mode " + Fullscreen.current() + ", vanilla fullscreen " + Minecraft.getInstance().options.fullscreen().get()));
+            "mode " + Fullscreen.current() + ", vanilla fullscreen " + Fullscreen.option(Minecraft.getInstance().options)));
 
         // java press_f11  -> F11 through the game's own key handling, as a real key press
         ol1v3.comparator.api.Checks.register("press_f11", () -> {
@@ -66,6 +66,20 @@ public final class ExtrasChecks {
             Minecraft mc = Minecraft.getInstance();
             String now = Fullscreen.borderlessActive ? "BORDERLESS" : mc.getWindow().isFullscreen() ? "FULLSCREEN" : "WINDOWED";
             return ol1v3.comparator.api.Checks.result(now.equalsIgnoreCase(arg.trim()), "window " + now + ", setting " + Fullscreen.current());
+        });
+
+        // java pick_language de_de  -> choose it in the language screen and press Done; the answer is "Done" in that language
+        ol1v3.comparator.api.Checks.registerWithArgument("pick_language", arg -> {
+            try {
+                return pickLanguage(arg.trim());
+            } catch (ReflectiveOperationException e) {
+                return ol1v3.comparator.api.Checks.result(false, e.toString());
+            }
+        });
+        // java done_says Fertig
+        ol1v3.comparator.api.Checks.registerWithArgument("done_says", arg -> {
+            String done = net.minecraft.client.resources.language.I18n.get("gui.done");
+            return ol1v3.comparator.api.Checks.result(done.equals(arg.trim()), done);
         });
 
         // java config_file  -> the settings file was written with the tables of the 1.x releases
@@ -95,5 +109,35 @@ public final class ExtrasChecks {
                 return ol1v3.comparator.api.Checks.result(false, e.toString());
             }
         });
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static ol1v3.comparator.api.Checks.Result pickLanguage(String code) throws ReflectiveOperationException {
+        Minecraft mc = Minecraft.getInstance();
+        var screen = new net.minecraft.client.gui.screens.LanguageSelectScreen(null, mc.options, mc.getLanguageManager());
+        mc.setScreen(screen);
+        boolean picked = false;
+        for (var field : screen.getClass().getDeclaredFields()) {
+            field.setAccessible(true);
+            if (!(field.get(screen) instanceof net.minecraft.client.gui.components.AbstractSelectionList list)) continue;
+            for (Object entry : list.children()) {
+                for (var inner : entry.getClass().getDeclaredFields()) {
+                    inner.setAccessible(true);
+                    if (inner.get(entry) instanceof net.minecraft.client.resources.language.LanguageInfo info && info.getCode().equals(code)) {
+                        list.setSelected((net.minecraft.client.gui.components.AbstractSelectionList.Entry) entry);
+                        picked = true;
+                    }
+                }
+            }
+        }
+        if (!picked) return ol1v3.comparator.api.Checks.result(false, "no language " + code);
+        String done = net.minecraft.client.resources.language.I18n.get("gui.done");
+        for (Object child : screen.children()) {
+            if (child instanceof net.minecraft.client.gui.components.Button button && button.getMessage().getString().equals(done)) {
+                button.onPress();
+                return ol1v3.comparator.api.Checks.result(true, "picked " + code);
+            }
+        }
+        return ol1v3.comparator.api.Checks.result(false, "no Done button");
     }
 }

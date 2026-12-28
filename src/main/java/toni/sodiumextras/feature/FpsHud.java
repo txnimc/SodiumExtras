@@ -53,7 +53,7 @@ public final class FpsHud {
         var system = ExtrasConfig.fpsDisplaySystemMode.get();
         if (mode.off() && system.off()) return null;
 
-        int fps = mc.getFps();
+        int fps = toni.sodiumextras.mixin.client.MinecraftAccessor.sodium_extras$fps();
         FPS_HISTORY.addLast(fps);
         if (FPS_HISTORY.size() > HISTORY) FPS_HISTORY.removeFirst();
 
@@ -75,11 +75,13 @@ public final class FpsHud {
         }
 
         StringBuilder systemPart = new StringBuilder();
+        //? if >=1.19 {
         if (system.gpu()) {
             int value = (int) mc.getGpuUtilization();
             int gpu = value > 0 ? Math.min(value, 100) : -1;
             systemPart.append(colorByPercent(gpu)).append(label("gpu", "GPU")).append(' ').append(fix(gpu)).append('%').append(ChatFormatting.RESET);
         }
+        //?}
         if (system.ram()) {
             Runtime runtime = Runtime.getRuntime();
             int mem = (int) ((runtime.totalMemory() - runtime.freeMemory()) * 100 / runtime.maxMemory());
@@ -87,7 +89,9 @@ public final class FpsHud {
             systemPart.append(colorByPercent(mem)).append(label("mem", "MEM")).append(' ').append(fix(mem)).append('%').append(ChatFormatting.RESET);
         }
         if (fpsPart.length() > 0 && systemPart.length() > 0) fpsPart.append(" - ");
-        return fpsPart.append(systemPart).toString();
+        fpsPart.append(systemPart);
+        // before 1.19 the game does not measure GPU use, so "GPU" alone shows nothing
+        return fpsPart.length() == 0 ? null : fpsPart.toString();
     }
 
     private static boolean debugScreenOpen(Minecraft mc) {
@@ -101,7 +105,11 @@ public final class FpsHud {
         String text = text(mc);
         if (text == null) return;
 
+        //? if >=1.19 {
         int scale = mc.options.guiScale().get();
+        //?} else {
+        /*int scale = mc.options.guiScale;
+        *///?}
         int marginSetting = ExtrasConfig.fpsDisplayMargin.get();
         float margin = scale > 0 ? marginSetting / (float) scale : marginSetting;
         int width = mc.font.width(text);
