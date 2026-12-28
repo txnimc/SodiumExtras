@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3
+
+- The FPS display shows again on Forge 1.20.1 when Gnetum is installed
+
 ## 2.0.2
 
 - Fixed a startup crash with MetalUpscaler and other mods that change fullscreen
