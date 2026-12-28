@@ -9,11 +9,7 @@ import toni.sodiumextras.ExtrasConfig;
 import toni.sodiumextras.feature.Stats;
 
 /** Fast language reload: picking a language loads the language again, not every resource pack. */
-//? if >=1.21 {
-@Mixin(net.minecraft.client.gui.screens.options.LanguageSelectScreen.class)
-//?} else {
-/*@Mixin(net.minecraft.client.gui.screens.LanguageSelectScreen.class)
-*///?}
+@Mixin(net.minecraft.client.gui.screens.LanguageSelectScreen.class)
 public abstract class LanguageScreenMixin {
     @Redirect(method = "onDone", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Minecraft;reloadResourcePacks()Ljava/util/concurrent/CompletableFuture;"))
     private CompletableFuture<Void> sodium_extras$fastLanguageReload(Minecraft minecraft) {

@@ -12,15 +12,8 @@ import toni.sodiumextras.feature.Culling;
 
 @Mixin(EntityRenderDispatcher.class)
 public abstract class EntityCullingMixin {
-    //? if >=26.3 {
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
-    private void sodium_extras$distanceCulling(Entity entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, float partialTick, CallbackInfoReturnable<Boolean> cir) {
-        if (Culling.cullEntity(entity, cameraX, cameraY, cameraZ)) cir.setReturnValue(false);
-    }
-    //?} else {
-    /*@Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$distanceCulling(Entity entity, Frustum frustum, double cameraX, double cameraY, double cameraZ, CallbackInfoReturnable<Boolean> cir) {
         if (Culling.cullEntity(entity, cameraX, cameraY, cameraZ)) cir.setReturnValue(false);
     }
-    *///?}
 }

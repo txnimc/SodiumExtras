@@ -19,13 +19,8 @@ public abstract class MinecraftExtrasMixin {
 
     // Minecraft measures GPU use only while F3 is open or a profile is recorded: also while the FPS counter shows it.
     // Optional (require = 0): without it the counter shows "--".
-    //? if >=26.1 {
-    @Redirect(method = "renderFrame", require = 0, at = @At(value = "INVOKE", ordinal = 0,
+    @Redirect(method = "runTick", require = 0, at = @At(value = "INVOKE", ordinal = 0,
         target = "Lnet/minecraft/util/profiling/metrics/profiling/MetricsRecorder;isRecording()Z"))
-    //?} else {
-    /*@Redirect(method = "runTick", require = 0, at = @At(value = "INVOKE", ordinal = 0,
-        target = "Lnet/minecraft/util/profiling/metrics/profiling/MetricsRecorder;isRecording()Z"))
-    *///?}
     private boolean sodium_extras$measureGpu(MetricsRecorder recorder) {
         return recorder.isRecording() || (((Minecraft) (Object) this).level != null && ExtrasConfig.fpsDisplaySystemMode.get().gpu());
     }

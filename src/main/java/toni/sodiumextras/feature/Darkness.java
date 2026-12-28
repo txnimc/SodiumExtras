@@ -4,19 +4,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.Level;
 import toni.sodiumextras.ExtrasConfig;
-//? if >=26.1 {
-import net.minecraft.client.renderer.state.LightmapRenderState;
-import net.minecraft.world.attribute.EnvironmentAttributes;
-import org.joml.Vector3f;
-import org.joml.Vector3fc;
-//?} else {
-/*import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.dimension.DimensionType;
-*///?}
 
 /**
  * True Darkness: unlit places are really dark, and nights follow the moon.
@@ -40,11 +33,7 @@ public final class Darkness {
         if (dimension == Level.OVERWORLD) return ExtrasConfig.darknessOnOverworld.get();
         if (dimension == Level.NETHER) return ExtrasConfig.darknessOnNether.get();
         if (dimension == Level.END) return ExtrasConfig.darknessOnEnd.get();
-        //? if >=26.1 {
-        var id = dimension.identifier();
-        //?} else {
-        /*var id = dimension.location();
-        *///?}
+        var id = dimension.location();
         if (Culling.matches(ExtrasConfig.darknessDimensionWhiteList.get(), id.getNamespace(), id.getPath())) return true;
         return level.dimensionType().hasSkyLight() ? ExtrasConfig.darknessByDefault.get() : ExtrasConfig.darknessOnNoSkyLight.get();
     }
@@ -67,41 +56,7 @@ public final class Darkness {
             || (player.hasEffect(MobEffects.CONDUIT_POWER) && player.getWaterVision() > 0);
     }
 
-    //? if >=26.1 {
-    /** After vanilla filled the lightmap's numbers for this frame (LightmapMixin). */
-    public static void apply(LightmapRenderState state, Minecraft mc, net.minecraft.client.Camera camera, float partialTick) {
-        var level = mc.level;
-        if (level == null || !state.needsUpdate || !isDark(level) || playerSeesInTheDark(mc)) return;
-        float floor = ExtrasConfig.darknessMode.get().value;
-
-        // nothing is brighter than the mode's floor without a light
-        Vector3fc ambient = state.ambientColor;
-        float max = Math.max(ambient.x(), Math.max(ambient.y(), ambient.z()));
-        if (max > floor) {
-            state.ambientColor = max <= 0 ? new Vector3f(floor) : new Vector3f(ambient).mul(floor / max);
-        } else if (max < floor) {
-            state.ambientColor = new Vector3f(floor);
-        }
-
-        if (!level.dimensionType().hasSkyLight()) {
-            state.skyFactor = 0;
-        } else if (!ExtrasConfig.darknessBlockLightOnly.get()) {
-            // vanilla's sky light is about 0.24 at night whatever the moon; here it goes to what the moon gives
-            float sky = state.skyFactor;
-            float night = Math.max(0, Math.min(1, (1 - sky) / 0.76f));
-            float moon = 0;
-            if (ExtrasConfig.darknessAffectedByMoonPhase.get()) {
-                var phase = camera.attributeProbe().getValue(EnvironmentAttributes.MOON_PHASE, partialTick);
-                moon = MOON[Math.floorMod(phase.index(), MOON.length)];
-            }
-            float target = (float) (ExtrasConfig.darknessNewMoonBright.get() + (ExtrasConfig.darknessFullMoonBright.get() - ExtrasConfig.darknessNewMoonBright.get()) * moon);
-            float weight = night * night * night;
-            state.skyFactor = sky + (Math.min(sky, target) - sky) * weight;
-        }
-        Stats.count("darkness");
-    }
-    //?} else {
-    /*private static final float[][] LUMINANCE = new float[16][16];
+    private static final float[][] LUMINANCE = new float[16][16];
 
     private static float skyFactor(Level level) {
         if (ExtrasConfig.darknessBlockLightOnly.get()) return 1;
@@ -220,5 +175,4 @@ public final class Darkness {
             }
         }
     }
-    *///?}
 }

@@ -23,7 +23,7 @@ public final class ExtrasMixinPlugin implements IMixinConfigPlugin {
         } catch (RuntimeException | LinkageError e) {
             return false;
         }
-        *///?} else {
+*///?} else {
         return false;
         //?}
     }

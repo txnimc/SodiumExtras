@@ -2,14 +2,12 @@ package toni.sodiumextras.mixin.client;
 
 import com.mojang.blaze3d.platform.Window;
 import org.spongepowered.asm.mixin.Mixin;
-//? if <26.3 {
-/*import org.lwjgl.glfw.GLFW;
+import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import toni.sodiumextras.ExtrasConfig;
 import toni.sodiumextras.feature.Fullscreen;
 import toni.sodiumextras.feature.Stats;
-*///?}
 
 /**
  * Borderless fullscreen before 26.3 (26.3 has its own): when Minecraft puts the window on a monitor and the mode is
@@ -20,8 +18,7 @@ import toni.sodiumextras.feature.Stats;
  */
 @Mixin(value = Window.class, priority = 900)
 public abstract class WindowMixin {
-    //? if <26.3 {
-    /*@Redirect(method = "setMode", require = 0, at = @At(value = "INVOKE", remap = false, target = "Lorg/lwjgl/glfw/GLFW;glfwSetWindowMonitor(JJIIIII)V"))
+    @Redirect(method = "setMode", require = 0, at = @At(value = "INVOKE", remap = false, target = "Lorg/lwjgl/glfw/GLFW;glfwSetWindowMonitor(JJIIIII)V"))
     private void sodium_extras$setWindowMonitor(long window, long monitor, int x, int y, int width, int height, int refreshRate) {
         if (monitor != 0L && ExtrasConfig.fullScreen.get() == ExtrasConfig.FullScreenMode.BORDERLESS) {
             // no title bar or frame: with them the window manager pushes the window up and over the next monitor
@@ -47,5 +44,4 @@ public abstract class WindowMixin {
     private long sodium_extras$getWindowMonitor(long window) {
         return Fullscreen.borderlessActive ? 1L : GLFW.glfwGetWindowMonitor(window);
     }
-    *///?}
 }

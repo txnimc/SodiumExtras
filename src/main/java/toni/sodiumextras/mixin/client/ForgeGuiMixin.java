@@ -2,7 +2,7 @@ package toni.sodiumextras.mixin.client;
 
 //? if forge {
 /*import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import toni.sodiumextras.legacy.GuiGraphicsExtractor;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;

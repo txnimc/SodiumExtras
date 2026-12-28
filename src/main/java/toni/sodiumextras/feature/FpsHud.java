@@ -3,7 +3,7 @@ package toni.sodiumextras.feature;
 import java.util.ArrayDeque;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import toni.sodiumextras.legacy.GuiGraphicsExtractor;
 import net.minecraft.network.chat.Component;
 import toni.sodiumextras.ExtrasConfig;
 
@@ -20,7 +20,7 @@ public final class FpsHud {
     }
 
     private static String label(String key, String fallback) {
-        return Component.translatableWithFallback("sodium.extras.options.displayfps." + key, fallback).getString();
+        return toni.sodiumextras.legacy.LegacyText.translatable("sodium.extras.options.displayfps." + key, fallback).getString();
     }
 
     private static ChatFormatting colorByLow(int fps) {
@@ -91,19 +91,13 @@ public final class FpsHud {
     }
 
     private static boolean debugScreenOpen(Minecraft mc) {
-        //? if >=1.21 {
-        return mc.getDebugOverlay().showDebugScreen();
-        //?} else {
-        /*return mc.options.renderDebug;
-        *///?}
+        return mc.options.renderDebug;
     }
 
     /** Called at the end of the HUD (GuiMixin). */
     public static void render(Minecraft mc, GuiGraphicsExtractor graphics) {
         if (mc.font == null || debugScreenOpen(mc)) return;
-        //? if <26.3 {
-        /*if (mc.options.hideGui) return;
-        *///?}
+        if (mc.options.hideGui) return;
         String text = text(mc);
         if (text == null) return;
 
@@ -122,11 +116,7 @@ public final class FpsHud {
         if (ExtrasConfig.fpsDisplayShadow.get()) {
             graphics.fill(x - 2, y - 2, x + width + 2, y + mc.font.lineHeight + 1, 0x90505050);
         }
-        //? if >=26.1 {
-        graphics.text(mc.font, text, x, y, 0xFFFFFFFF, true);
-        //?} else {
-        /*graphics.drawString(mc.font, text, x, y, 0xFFFFFFFF, true);
-        *///?}
+        graphics.drawString(mc.font, text, x, y, 0xFFFFFFFF, true);
         Stats.lastHudText = ChatFormatting.stripFormatting(text);
         Stats.count("hud");
     }

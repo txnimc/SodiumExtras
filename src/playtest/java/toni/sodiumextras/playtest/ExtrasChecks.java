@@ -48,15 +48,7 @@ public final class ExtrasChecks {
         ol1v3.comparator.api.Checks.register("press_f11", () -> {
             Minecraft mc = Minecraft.getInstance();
             try {
-                //? if >=26.3 {
-                mc.handleGlobalKeyPress(mc.options.keyFullscreen.getDefaultKey(), false);
-                //?} else if >=26.1 {
-                /*var m = net.minecraft.client.KeyboardHandler.class.getDeclaredMethod("keyPress", long.class, int.class, net.minecraft.client.input.KeyEvent.class);
-                m.setAccessible(true);
-                m.invoke(mc.keyboardHandler, mc.getWindow().handle(), 1, new net.minecraft.client.input.KeyEvent(300, 0, 0));
-                *///?} else {
-                /*mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 300, 0, 1, 0);
-                *///?}
+                mc.keyboardHandler.keyPress(mc.getWindow().getWindow(), 300, 0, 1, 0);
             } catch (Exception e) {
                 return ol1v3.comparator.api.Checks.result(false, e.toString());
             }
@@ -72,12 +64,7 @@ public final class ExtrasChecks {
         // java window_is BORDERLESS  -> what the window really is now (not the setting)
         ol1v3.comparator.api.Checks.registerWithArgument("window_is", arg -> {
             Minecraft mc = Minecraft.getInstance();
-            //? if >=26.3 {
-            boolean full = mc.options.fullscreen().get();
-            String now = !full ? "WINDOWED" : mc.getWindow().isExclusiveFullscreen() ? "FULLSCREEN" : "BORDERLESS";
-            //?} else {
-            /*String now = Fullscreen.borderlessActive ? "BORDERLESS" : mc.getWindow().isFullscreen() ? "FULLSCREEN" : "WINDOWED";
-            *///?}
+            String now = Fullscreen.borderlessActive ? "BORDERLESS" : mc.getWindow().isFullscreen() ? "FULLSCREEN" : "WINDOWED";
             return ol1v3.comparator.api.Checks.result(now.equalsIgnoreCase(arg.trim()), "window " + now + ", setting " + Fullscreen.current());
         });
 
