@@ -25,25 +25,25 @@ public abstract class BlockEntityCullingMixin {
     /*@Shadow public net.minecraft.client.Camera camera;
     *///?}
 
-    //? if >=26.3 {
+    //? if >=26.2 {
     @Inject(method = "tryExtractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;FLnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Z)Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$distanceCulling(BlockEntity blockEntity, float partialTick, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking, boolean flag, CallbackInfoReturnable<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> cir) {
         if (Culling.cullBlockEntity(blockEntity, sodium_extras$camera())) cir.setReturnValue(null);
     }
     //?}
-    //? if neoforge && >=26.3 {
+    //? if neoforge && >=26.2 {
     /*@Inject(method = "tryExtractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;FLnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;ZLnet/minecraft/client/renderer/culling/Frustum;)Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$distanceCullingFrustum(BlockEntity blockEntity, float partialTick, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking, boolean flag, net.minecraft.client.renderer.culling.Frustum frustum, CallbackInfoReturnable<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> cir) {
         if (Culling.cullBlockEntity(blockEntity, sodium_extras$camera())) cir.setReturnValue(null);
     }
     *///?}
-    //? if >=26.1 <26.3 {
+    //? if >=26.1 <26.2 {
     /*@Inject(method = "tryExtractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;FLnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$distanceCulling(BlockEntity blockEntity, float partialTick, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking, CallbackInfoReturnable<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> cir) {
         if (Culling.cullBlockEntity(blockEntity, sodium_extras$camera())) cir.setReturnValue(null);
     }
     *///?}
-    //? if neoforge && >=26.1 <26.3 {
+    //? if neoforge && >=26.1 <26.2 {
     /*@Inject(method = "tryExtractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;FLnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Lnet/minecraft/client/renderer/culling/Frustum;)Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$distanceCullingFrustum(BlockEntity blockEntity, float partialTick, net.minecraft.client.renderer.feature.ModelFeatureRenderer.CrumblingOverlay breaking, net.minecraft.client.renderer.culling.Frustum frustum, CallbackInfoReturnable<net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState> cir) {
         if (Culling.cullBlockEntity(blockEntity, sodium_extras$camera())) cir.setReturnValue(null);

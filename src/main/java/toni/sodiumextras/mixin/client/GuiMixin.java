@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import toni.sodiumextras.feature.FpsHud;
 
 /** Draws the FPS counter after the HUD. */
-//? if >=26.3 {
+//? if >=26.2 {
 @Mixin(net.minecraft.client.gui.Hud.class)
 //?} else {
 /*@Mixin(net.minecraft.client.gui.Gui.class)

@@ -101,7 +101,7 @@ public final class FpsHud {
     /** Called at the end of the HUD (GuiMixin). */
     public static void render(Minecraft mc, GuiGraphicsExtractor graphics) {
         if (mc.font == null || debugScreenOpen(mc)) return;
-        //? if <26.3 {
+        //? if <26.2 {
         /*if (mc.options.hideGui) return;
         *///?}
         String text = text(mc);

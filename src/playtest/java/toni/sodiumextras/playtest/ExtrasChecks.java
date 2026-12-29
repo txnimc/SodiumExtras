@@ -48,7 +48,7 @@ public final class ExtrasChecks {
         ol1v3.comparator.api.Checks.register("press_f11", () -> {
             Minecraft mc = Minecraft.getInstance();
             try {
-                //? if >=26.3 {
+                //? if >=26.2 {
                 mc.handleGlobalKeyPress(mc.options.keyFullscreen.getDefaultKey(), false);
                 //?} else if >=26.1 {
                 /*var m = net.minecraft.client.KeyboardHandler.class.getDeclaredMethod("keyPress", long.class, int.class, net.minecraft.client.input.KeyEvent.class);

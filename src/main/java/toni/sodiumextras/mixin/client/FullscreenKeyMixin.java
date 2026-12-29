@@ -8,13 +8,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import toni.sodiumextras.feature.Fullscreen;
 
 /** The fullscreen key (F11): cycles through the modes chosen in "Borderless Fullscreen on F11". */
-//? if >=26.3 {
+//? if >=26.2 {
 @Mixin(net.minecraft.client.Minecraft.class)
 //?} else {
 /*@Mixin(net.minecraft.client.KeyboardHandler.class)
 *///?}
 public abstract class FullscreenKeyMixin {
-    //? if >=26.3 {
+    //? if >=26.2 {
     @Inject(method = "toggleFullscreen", at = @At("HEAD"), cancellable = true)
     private void sodium_extras$fullscreenKey(CallbackInfo ci) {
         if (Fullscreen.onFullscreenKey()) ci.cancel();
