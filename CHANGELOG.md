@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.3 for older versions
+
+- Port to 1.19.2, 1.18.2 and 1.16.5
+
 ## 2.0.3
 
 - The FPS display shows again on Forge 1.20.1 when Gnetum is installed
