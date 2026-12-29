@@ -72,7 +72,10 @@ public abstract class FogRendererMixin {
     *///?}
 
     // the second one (the first is for water, lava and the like and returns); 1.16.5 has only one
-    //? if >=1.17 {
+    // clearColor has a SRG name on Forge 1.18.2 and 1.19.2 only: there it must be remapped, elsewhere there is nothing to remap
+    //? if forge && >=1.17 {
+    /*@Inject(method = "setupColor", at = @At(value = "INVOKE", ordinal = 1, target = "Lcom/mojang/blaze3d/systems/RenderSystem;clearColor(FFFF)V"))
+    *///?} elif >=1.17 {
     @Inject(method = "setupColor", at = @At(value = "INVOKE", ordinal = 1, remap = false, target = "Lcom/mojang/blaze3d/systems/RenderSystem;clearColor(FFFF)V"))
     //?} else {
     /*@Inject(method = "setupColor", at = @At(value = "INVOKE", remap = false, target = "Lcom/mojang/blaze3d/systems/RenderSystem;clearColor(FFFF)V"))
